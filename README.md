@@ -124,12 +124,13 @@ sudo nice -n -20 ./bin/sirius64 start verbose
 
 Example output:
 
+```text
 Performance measured in cycles per 64-bit output
 
-| Generator | Min cyc/64b | Med cyc/64b | Avg cyc/64b | Max cyc/64b | C.V.% | Quality |
-|------------|-------------|-------------|-------------|-------------|--------|----------|
-| sirius64 | 2.010 | 2.045 | 2.057 | 2.164 | 2.29 | GOOD |
-
+| Generator | Min cyc/64b | Med cyc/64b | Avg cyc/64b | Max cyc/64b | C.V.%  | Quality  |
+|-----------|-------------|-------------|-------------|-------------|--------|----------|
+| sirius64  |       2.010 |       2.045 |       2.057 |       2.164 |   2.29 |     GOOD |
+```
 
 ### Column Description
 
