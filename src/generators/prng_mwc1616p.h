@@ -1,0 +1,77 @@
+/**
+ * prng_mwc1616p.h
+ *
+ * PRNG_berchmark - Copyright(C) 2026 Matteo Zapparoli - zapparoli.matteo@gmail.com
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * A modified version of MWC1616 generator suggested by G.Marsaglia.
+ * It has period about 2^{62} and designed for 16-bit CPUs.
+ *
+ * MWC1616+ passes BigCrush from TestU01 and all four batteries
+ * to the next modifications:
+ *
+ * 1. Improved output function that hides problems with 3-dimensional birthday
+ *    spacings tests in MWC generators.
+ * 2. New multipliers that are much closer to 2^{16} than in the original
+ *    MWC1616. Improves equidistribution of bits and allows to pass BCFN
+ *    test from PractRand (based on Hamming weights).
+ *
+ * Note: occasionally shows suspicious values in the test 78 from BigCrush
+ * (`RandomWalk1 J (L=10000, r=0)`)
+ *
+ * References:
+ *
+ * 1. G. Marsaglia "Multiply-With-Carry (MWC) generators" (from DIEHARD
+ *    CD-ROM) https://www.grc.com/otg/Marsaglia_MWC_Generators.pdf
+ * 2. https://groups.google.com/g/sci.stat.math/c/1kNyF8ixyqc/m/RHeuadKl0ocJ
+ * 3. https://github.com/lpareja99/spectral-test-knuth
+ *
+ */
+
+#ifndef PRNG_DEF_H
+#define PRNG_DEF_H
+
+#include <stddef.h> // size_t
+#include <stdint.h> // uint64_t
+
+#include "prng_common.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define PRNG_NAME "mwc1616p"
+
+/**
+ * MWC1616+ state.
+ */
+typedef struct {
+    uint32_t z;
+    uint32_t w;
+} prng_state_t;
+
+static inline uint64_t prng_next(prng_state_t *obj)
+{
+    const uint16_t z_lo = (uint16_t) (obj->z & 0xFFFF);
+    const uint16_t z_hi = (uint16_t) (obj->z >> 16);
+    const uint16_t w_lo = (uint16_t) (obj->w & 0xFFFF);
+    const uint16_t w_hi = (uint16_t) (obj->w >> 16);
+    obj->z = (uint32_t)61578U * z_lo + z_hi;
+    obj->w = (uint32_t)63885U * w_lo + w_hi;
+    const uint32_t mwc = rotl32(obj->z, 16) + obj->w;
+    return mwc;
+}
+
+static inline void prng_seed(prng_state_t *obj)
+{
+    const uint32_t seed0 = 0x12345678;
+    obj->z = (seed0 & 0xFFFF) | ((uint32_t)1U << 16U);
+    obj->w = (seed0 >> 16)    | ((uint32_t)1U << 16U);
+}
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* PRNG_DEF_H */

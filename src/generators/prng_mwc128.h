@@ -1,0 +1,64 @@
+/**
+ * prng_mwc128.h
+ *
+ * PRNG_berchmark - Copyright(C) 2026 Matteo Zapparoli - zapparoli.matteo@gmail.com
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * MWC128 - 128-bit PRNG based on MWC method.
+ * Multiply-with-carry PRNG with a period about 2^127.
+ * Passes SmallCrush, Crush and BigCrush tests.
+ * The MWC_A1 multiplier was found by S. Vigna.
+ *
+ * References:
+ * 1. G. Marsaglia "Multiply-With-Carry (MWC) generators" (from DIEHARD
+ *    CD-ROM) https://www.grc.com/otg/Marsaglia_MWC_Generators.pdf
+ * 2. Sebastiano Vigna. MWC128. https://prng.di.unimi.it/MWC128.c
+ *
+ */
+
+#ifndef PRNG_DEF_H
+#define PRNG_DEF_H
+
+#include <stddef.h> // size_t
+#include <stdint.h> // uint64_t
+
+#include "prng_common.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define PRNG_NAME "mwc128"
+
+/**
+ * MWC128 state. Cannot be initialized to (0, 0) or to
+ * (2^64 - 1, 2^64 - 1). Default initialization is (seed, 1) as suggested
+ * by S. Vigna.
+ */
+typedef struct {
+    uint64_t x;
+    uint64_t c;
+} prng_state_t;
+
+/**
+ * MWC128 PRNG implementation.
+ */
+static inline uint64_t prng_next(prng_state_t *obj)
+{
+    static const uint64_t MWC_A1 = 0xffebb71d94fcdaf9;
+    obj->x = unsigned_muladd128(MWC_A1, obj->x, obj->c, &obj->c);
+    return obj->x;
+}
+
+static inline void prng_seed(prng_state_t *obj)
+{
+    obj->x = 0x123456789ABCDEFull;
+    obj->c = 1;
+}
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* PRNG_DEF_H */
