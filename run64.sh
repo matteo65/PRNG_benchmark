@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Esegue il test di tutti i PRNG che hanno stato a 64 bit e output 64 bit
+# Performs testing on all PRNGs that have a 64-bit state and 64-bit output.
 
 BIN_DIR="bin"
 MAX_RETRIES=10
