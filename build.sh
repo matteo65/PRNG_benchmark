@@ -12,10 +12,10 @@ SRC=$SRC_DIR"/prng_benchmark.c"
 mkdir -p "$BIN_DIR"
 
 for header in "$SRC_DIR"/generators/*.h; do
-    # Nome base dell'header senza estensione
+    # ase name of the header without the extension
     name=$(basename "$header" .h)
 
-    # Rimuove il prefisso "prng_" se presente
+    # Removes the "prng_" prefix, if present
     exe_name=${name#prng_}
 
     echo "Compiling $exe_name..."
