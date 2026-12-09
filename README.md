@@ -140,7 +140,7 @@ Performance measured in cycles per 64-bit output
 | Med cyc/64b | Median cycles per generated 64-bit value |
 | Avg cyc/64b | Arithmetic mean of all measurements |
 | Max cyc/64b | Highest measured cycles per generated 64-bit value |
-| C.V.% | Coefficient of variation expressed as a percentage |
+| C.V.% | Coefficient of Variation expressed as a percentage |
 | Quality | Stability rating derived from C.V.% |
 
 Lower values generally indicate faster generators.
@@ -211,8 +211,8 @@ gcc -I./                \
     -fno-tree-vectorize \
     -fno-unroll-loops   \
     prng_benchmark.c    \
-    -include generators/prng_sirius64.h \
-    -o prng_sirius64    \
+    -include my_prng.h  \
+    -o my_prng          \
     -lm
 ```
 
